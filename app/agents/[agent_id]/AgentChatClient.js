@@ -1,7 +1,5 @@
 "use client";
 
-import { AiAgent } from "ai-agent";
-import "ai-agent/dist/tailwind.css";
 import { useCallback, useEffect, useRef } from "react";
 import axios from "axios";
 
@@ -72,12 +70,14 @@ export default function AgentChatClient({ agentDetails, initialHistory, userData
 
   return (
     <div className="h-screen w-full bg-black">
-      <AiAgent
-        initialAgentDetails={agentDetails}
-        initialHistory={initialHistory}
-        useUser={useUser}
-        usedIn="muapiapp"
-      />
+      <div className="p-8 text-white">
+        <h1 className="text-2xl font-bold mb-4">Agent Chat</h1>
+        <p className="text-gray-400 mb-6">Agent Details:</p>
+        <pre className="bg-gray-900 p-4 rounded overflow-auto mb-6">
+          {JSON.stringify(agentDetails, null, 2)}
+        </pre>
+        <p className="text-gray-400">Note: The AiAgent component from the ai-agent package is not available. Please build the ai-agent package from packages/Open-Poe-AI/packages/agents/</p>
+      </div>
     </div>
   );
 }

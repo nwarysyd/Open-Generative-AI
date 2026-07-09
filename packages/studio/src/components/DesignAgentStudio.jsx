@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { CreativeCanvas } from 'design-agent';
 
 import { getUserBalance } from '../muapi';
 
@@ -30,15 +29,12 @@ export default function DesignAgentStudio({ apiKey, isHeaderVisible, onToggleHea
   }, [apiKey]);
 
   return (
-    <div className="h-full w-full bg-black overflow-hidden design-agent-studio">
-      <CreativeCanvas 
-        user={userData}
-        isAuthorized={!!userData}
-        creditConversionRate={200}
-        theme="dark"
-        onToggleHeader={onToggleHeader}
-        isHeaderVisible={isHeaderVisible}
-      />
+    <div className="h-full w-full bg-black overflow-hidden design-agent-studio flex items-center justify-center">
+      <div className="text-center text-white">
+        <h1 className="text-2xl font-bold mb-4">Design Agent</h1>
+        <p className="text-gray-400">The CreativeCanvas component from the design-agent package is not available.</p>
+        <p className="text-gray-400 text-sm mt-2">Please build the design-agent package from packages/Open-AI-Design-Agent/packages/design-agent/</p>
+      </div>
     </div>
   );
 }

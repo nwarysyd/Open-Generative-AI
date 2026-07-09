@@ -1,7 +1,5 @@
 "use client";
 
-import { EditAgentPage } from "ai-agent";
-import "ai-agent/dist/tailwind.css";
 import { useCallback, useEffect, useRef } from "react";
 import axios from "axios";
 
@@ -54,9 +52,12 @@ export default function AgentEditClient({ userData }) {
   );
 
   return (
-    <EditAgentPage
-      useUser={useUser}
-      usedIn="studio"
-    />
+    <div className="h-screen w-full bg-black flex items-center justify-center">
+      <div className="text-center text-white">
+        <h1 className="text-2xl font-bold mb-4">Edit Agent</h1>
+        <p className="text-gray-400">The EditAgentPage component from the ai-agent package is not available.</p>
+        <p className="text-gray-400 text-sm mt-2">Please build the ai-agent package from packages/Open-Poe-AI/packages/agents/</p>
+      </div>
+    </div>
   );
 }
